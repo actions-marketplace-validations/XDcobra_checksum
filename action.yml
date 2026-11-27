@@ -37,6 +37,10 @@ inputs:
     description: "Create checksum without upload. will be available in the output of the action run"
     required: false
     default: 'false'
+  fail-on-error:
+    description: "Fail the action when an asset could not be hashed after retries. With 'true' nothing is uploaded in that case (the existing checksum file stays untouched) and the action exits 1. With 'false' the checksum file is uploaded without the failed assets and only warnings are emitted."
+    required: false
+    default: 'true'
 
 runs:
   using: "composite"
@@ -58,3 +62,4 @@ runs:
         INPUT_PRE_RELEASE: ${{ inputs.pre-release }}
         INPUT_REPO: ${{ inputs.repo }}
         INPUT_DRY_RUN: ${{ inputs.dry-run }}
+        INPUT_FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
